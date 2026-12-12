@@ -1,0 +1,444 @@
+/* ==========================================================================
+   Medical Care - BloodLink Emergency Network Stylesheet
+   Built on CureMed Design System (Light Clinical Surfaces, Pill Controls,
+   Plus Jakarta Sans & Lato Typography)
+   ========================================================================== */
+
+.bl-workspace {
+    transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Optional Mobile Frame Preview Mode */
+.bl-workspace.bl-mobile-frame {
+    max-width: 440px !important;
+    margin: 24px auto 40px !important;
+    border: 8px solid #0b132a;
+    border-radius: 40px;
+    background: #f8fafc;
+    padding: 18px 14px 28px !important;
+    box-shadow: 0 28px 65px rgba(11, 19, 42, 0.2);
+}
+
+.bl-workspace.bl-mobile-frame .col-lg-8,
+.bl-workspace.bl-mobile-frame .col-lg-4,
+.bl-workspace.bl-mobile-frame .col-lg-6,
+.bl-workspace.bl-mobile-frame .col-md-6,
+.bl-workspace.bl-mobile-frame .col-md-7,
+.bl-workspace.bl-mobile-frame .col-md-3,
+.bl-workspace.bl-mobile-frame .col-md-2 {
+    width: 100% !important;
+    flex: 0 0 100% !important;
+    max-width: 100% !important;
+}
+
+.bl-workspace.bl-mobile-frame .col-lg-3 {
+    width: 50% !important;
+    flex: 0 0 50% !important;
+    max-width: 50% !important;
+}
+
+/* Role Switcher Bar */
+.bl-role-bar {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    background: #f1f5f9;
+    border: 1px solid #e2e8f0;
+    padding: 5px;
+    border-radius: 9999px;
+}
+
+.bl-role-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 14px;
+    border-radius: 9999px;
+    border: none;
+    background: transparent;
+    color: #475569;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 700;
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: all 0.22s ease;
+    white-space: nowrap;
+}
+
+.bl-role-pill:hover {
+    color: #0b132a;
+    background: rgba(255, 255, 255, 0.75);
+}
+
+.bl-role-pill.active {
+    background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+    color: #ffffff;
+    box-shadow: 0 4px 12px rgba(239, 68, 68, 0.28);
+}
+
+/* Main Navigation Tab Pills */
+.bl-tabs-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 20px;
+    padding: 8px;
+    box-shadow: 0 2px 10px rgba(11, 19, 42, 0.04);
+    margin-bottom: 24px;
+}
+
+.bl-tab-pill {
+    flex: 1 1 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 16px;
+    border-radius: 14px;
+    border: 1px solid transparent;
+    background: transparent;
+    color: #475569;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 700;
+    font-size: 0.88rem;
+    cursor: pointer;
+    transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+    white-space: nowrap;
+}
+
+.bl-tab-pill:hover {
+    background: #f8fafc;
+    color: #0b132a;
+}
+
+.bl-tab-pill.active {
+    background: #eff6ff;
+    color: #1d4ed8;
+    border-color: #bfdbfe;
+    box-shadow: 0 2px 8px rgba(37, 99, 235, 0.08);
+}
+
+.bl-tab-pill.active.bl-tab-danger {
+    background: #fef2f2;
+    color: #dc2626;
+    border-color: #fecaca;
+    box-shadow: 0 2px 8px rgba(239, 68, 68, 0.1);
+}
+
+.bl-tab-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 6px;
+    border-radius: 9999px;
+    font-size: 0.72rem;
+    font-weight: 800;
+    background: #e2e8f0;
+    color: #334155;
+}
+
+.bl-tab-pill.active .bl-tab-count {
+    background: #2563eb;
+    color: #ffffff;
+}
+
+.bl-tab-pill.active.bl-tab-danger .bl-tab-count {
+    background: #dc2626;
+    color: #ffffff;
+}
+
+/* Emergency Request Cards */
+.bl-request-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 20px;
+    padding: 22px;
+    box-shadow: 0 4px 14px rgba(11, 19, 42, 0.04);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.bl-request-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px rgba(11, 19, 42, 0.07);
+}
+
+.bl-request-card.is-match {
+    border-color: rgba(239, 68, 68, 0.45);
+    box-shadow: 0 8px 24px rgba(239, 68, 68, 0.08);
+}
+
+.bl-request-card.is-fulfilled {
+    border-color: rgba(16, 185, 129, 0.45);
+    background: linear-gradient(180deg, #ffffff 0%, #f0fdf4 100%);
+}
+
+/* Blood Group Tile */
+.bl-blood-tile {
+    width: 72px;
+    height: 72px;
+    border-radius: 18px;
+    background: linear-gradient(135deg, #ef4444 0%, #be123c 100%);
+    color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 8px 18px rgba(239, 68, 68, 0.25);
+}
+
+.bl-blood-tile-group {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 1.45rem;
+    font-weight: 800;
+    line-height: 1.1;
+}
+
+.bl-blood-tile-units {
+    font-size: 0.68rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    opacity: 0.92;
+    margin-top: 2px;
+}
+
+/* Telemetry Mini Grid */
+.bl-telemetry-strip {
+    display: inline-flex;
+    align-items: stretch;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 8px 4px;
+    flex-shrink: 0;
+}
+
+.bl-telemetry-cell {
+    padding: 2px 14px;
+    text-align: center;
+    border-right: 1px solid #e2e8f0;
+}
+
+.bl-telemetry-cell:last-child {
+    border-right: none;
+}
+
+.bl-telemetry-val {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 800;
+    font-size: 0.95rem;
+    line-height: 1.2;
+}
+
+.bl-telemetry-lbl {
+    font-size: 0.68rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #64748b;
+}
+
+/* DPDP Restricted Record Box */
+.bl-dpdp-box {
+    border-radius: 16px;
+    padding: 14px 16px;
+    border: 1px solid #e2e8f0;
+    background: #f8fafc;
+}
+
+.bl-dpdp-box.is-unlocked {
+    background: #ecfdf5;
+    border-color: #a7f3d0;
+}
+
+/* Blood Group Selector Chips */
+.bl-blood-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+}
+
+.bl-blood-grid.cols-8 {
+    grid-template-columns: repeat(8, 1fr);
+}
+
+@media (max-width: 576px) {
+    .bl-blood-grid.cols-8 {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+.bl-blood-chip {
+    padding: 9px 6px;
+    border-radius: 14px;
+    border: 1px solid #e2e8f0;
+    background: #f8fafc;
+    color: #1e293b;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 800;
+    font-size: 0.86rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-align: center;
+}
+
+.bl-blood-chip:hover {
+    border-color: #ef4444;
+    color: #dc2626;
+    background: #fef2f2;
+}
+
+.bl-blood-chip.active {
+    background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+    color: #ffffff;
+    border-color: #dc2626;
+    box-shadow: 0 4px 12px rgba(239, 68, 68, 0.28);
+}
+
+/* Live Pulse Dot */
+.bl-live-dot {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #ef4444;
+    box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7);
+    animation: blPulseDot 1.8s infinite;
+}
+
+.bl-live-dot.green {
+    background: #10b981;
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+    animation: blPulseDotGreen 1.8s infinite;
+}
+
+@keyframes blPulseDot {
+    0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.65); }
+    70% { box-shadow: 0 0 0 8px rgba(239, 68, 68, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+}
+
+@keyframes blPulseDotGreen {
+    0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.65); }
+    70% { box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+}
+
+/* Blinkit-Style 5-Stage Journey Tracker */
+.bl-journey-box {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 18px;
+    padding: 18px;
+}
+
+.bl-stage-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 10px;
+}
+
+@media (max-width: 992px) {
+    .bl-stage-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 576px) {
+    .bl-stage-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.bl-stage-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 12px;
+    opacity: 0.62;
+    transition: all 0.25s ease;
+}
+
+.bl-stage-card.is-done {
+    opacity: 1;
+    background: #ecfdf5;
+    border-color: #a7f3d0;
+}
+
+.bl-stage-card.is-current {
+    opacity: 1;
+    background: #fef2f2;
+    border-color: #ef4444;
+    box-shadow: 0 6px 16px rgba(239, 68, 68, 0.12);
+}
+
+/* Hospital Directory Item */
+.bl-hospital-item {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 12px 14px;
+    transition: all 0.2s ease;
+}
+
+.bl-hospital-item:hover {
+    background: #ffffff;
+    border-color: #cbd5e1;
+    box-shadow: 0 4px 12px rgba(11, 19, 42, 0.05);
+}
+
+/* Audit Log Stream */
+.bl-audit-list {
+    max-height: 290px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.bl-audit-item {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 10px 14px;
+    font-size: 0.82rem;
+}
+
+/* Blood Group Badge in Clinic Directory Table */
+.badge-blood {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 5px 14px;
+    border-radius: 9999px;
+    background: #fef2f2;
+    color: #dc2626;
+    border: 1px solid #fecaca;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 800;
+    font-size: 0.84rem;
+}
+
+/* Range Slider Accent */
+.bl-range {
+    accent-color: #ef4444;
+    cursor: pointer;
+}
+
+/* Modal Backdrop & Header Polish for FCM Alert */
+.bl-fcm-header {
+    background: linear-gradient(135deg, #ef4444 0%, #be123c 100%);
+    color: #ffffff;
+}
+
+/* Guarantee tables inside tabs remain visible after tab switching */
+.bl-workspace .table-responsive.reveal-on-scroll {
+    opacity: 1 !important;
+    transform: none !important;
+}

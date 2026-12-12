@@ -68,6 +68,18 @@
       "destination": "/medicine/add.html"
     },
     {
+      "source": "/medicine/verify",
+      "destination": "/medicine/verify.html"
+    },
+    {
+      "source": "/emergency/resources",
+      "destination": "/emergency/resources.html"
+    },
+    {
+      "source": "/schemes/finder",
+      "destination": "/schemes/finder.html"
+    },
+    {
       "source": "/wellness/records",
       "destination": "/wellness/records.html"
     },

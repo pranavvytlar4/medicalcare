@@ -109,11 +109,14 @@
                         <a class="nav-link dropdown-toggle text-nowrap" href="./#servicesSection" role="button" data-bs-toggle="dropdown" aria-expanded="false">
                             Services
                         </a>
-                        <ul class="dropdown-menu shadow-lg rounded-4 p-2 border-0" style="min-width: 250px;">
+                        <ul class="dropdown-menu shadow-lg rounded-4 p-2 border-0" style="min-width: 260px;">
                             <li><a class="dropdown-item" href="appointment/doctors"><i class="bi bi-calendar2-check text-primary me-2"></i>Hospital Appointment</a></li>
                             <li><a class="dropdown-item" href="donor/donors"><i class="bi bi-droplet-half text-danger me-2"></i>Blood Donor Network</a></li>
-                            <li><a class="dropdown-item" href="medicine/medicines"><i class="bi bi-capsule text-success me-2"></i>Medicine Reminder</a></li>
-                            <li><a class="dropdown-item" href="wellness/records"><i class="bi bi-heart-pulse text-warning me-2"></i>Mental Wellness</a></li>
+                            <li><a class="dropdown-item" href="medicine/medicines"><i class="bi bi-capsule text-warning me-2"></i>Medicine Reminder</a></li>
+                            <li><a class="dropdown-item" href="medicine/verify"><i class="bi bi-upc-scan text-success me-2"></i>Medicine Verifier</a></li>
+                            <li><a class="dropdown-item" href="emergency/resources"><i class="bi bi-geo-alt-fill text-danger me-2"></i>Emergency Resource Map</a></li>
+                            <li><a class="dropdown-item" href="schemes/finder"><i class="bi bi-award-fill text-primary me-2"></i>Govt Scheme Finder</a></li>
+                            <li><a class="dropdown-item" href="wellness/records"><i class="bi bi-heart-pulse text-purple me-2"></i>Mental Wellness</a></li>
                             <li><a class="dropdown-item" href="medical/records"><i class="bi bi-file-earmark-medical text-info me-2"></i>Medical Records</a></li>
                         </ul>
                     </li>
@@ -314,6 +317,10 @@
                             <span><i class="bi bi-clock-history me-2"></i> View Schedule</span>
                             <i class="bi bi-chevron-right small"></i>
                         </a>
+                        <a href="medicine/verify" class="btn btn-outline-success btn-sm rounded-pill text-start d-flex justify-content-between align-items-center px-3 py-2 fw-semibold">
+                            <span><i class="bi bi-upc-scan me-2"></i> Verify Strip / Box</span>
+                            <i class="bi bi-chevron-right small"></i>
+                        </a>
                     </div>
                 </div>
             </div>
@@ -361,6 +368,72 @@
                         </a>
                         <a href="medical/records" class="secondary-button btn-sm flex-fill py-2">
                             <i class="bi bi-folder2-open me-1"></i> Access Records
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Service: Medicine Verifier -->
+            <div class="col-md-6 col-lg-4">
+                <div class="custom-card p-4 h-100 d-flex flex-column">
+                    <div class="d-flex align-items-center justify-content-between mb-3">
+                        <div class="d-inline-flex p-3 rounded-4 bg-success text-white">
+                            <i class="bi bi-upc-scan fs-4"></i>
+                        </div>
+                        <span class="badge bg-success-subtle text-success rounded-pill px-3 py-1 fw-bold">MEDICINE SAFETY</span>
+                    </div>
+                    <h5 class="fw-bold mb-2">Medicine Strip Verifier</h5>
+                    <p class="text-muted small flex-grow-1 mb-3">
+                        Scan a medicine strip or box to check whether it's genuine, inspect expiry safety, and read dosage instructions in plain language.
+                    </p>
+                    <div class="d-flex flex-column gap-2 pt-3 border-top mt-auto">
+                        <a href="medicine/verify" class="btn btn-success btn-sm rounded-pill text-start d-flex justify-content-between align-items-center px-3 py-2 fw-semibold">
+                            <span><i class="bi bi-qr-code-scan me-2"></i> Scan &amp; Verify Strip</span>
+                            <i class="bi bi-arrow-right small"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Service: Local Emergency Resource Finder -->
+            <div class="col-md-6 col-lg-4">
+                <div class="custom-card p-4 h-100 d-flex flex-column">
+                    <div class="d-flex align-items-center justify-content-between mb-3">
+                        <div class="d-inline-flex p-3 rounded-4 bg-danger text-white">
+                            <i class="bi bi-broadcast-pin fs-4"></i>
+                        </div>
+                        <span class="badge bg-danger-subtle text-danger rounded-pill px-3 py-1 fw-bold">DISASTER RELIEF</span>
+                    </div>
+                    <h5 class="fw-bold mb-2">Emergency Resource Finder</h5>
+                    <p class="text-muted small flex-grow-1 mb-3">
+                        During floods or power outages, find and crowdsource verified emergency shelters, clean water tankers, medical camps, and charging hubs.
+                    </p>
+                    <div class="d-flex flex-column gap-2 pt-3 border-top mt-auto">
+                        <a href="emergency/resources" class="btn btn-danger btn-sm rounded-pill text-start d-flex justify-content-between align-items-center px-3 py-2 fw-semibold text-white">
+                            <span><i class="bi bi-map-fill me-2"></i> Open Relief Map</span>
+                            <i class="bi bi-arrow-right small"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Service: Government Scheme & Scholarship Finder -->
+            <div class="col-md-12 col-lg-4">
+                <div class="custom-card p-4 h-100 d-flex flex-column">
+                    <div class="d-flex align-items-center justify-content-between mb-3">
+                        <div class="d-inline-flex p-3 rounded-4 bg-primary text-white">
+                            <i class="bi bi-award-fill fs-4"></i>
+                        </div>
+                        <span class="badge bg-primary-subtle text-primary rounded-pill px-3 py-1 fw-bold">SCHEMES &amp; AID</span>
+                    </div>
+                    <h5 class="fw-bold mb-2">Scheme &amp; Scholarship Finder</h5>
+                    <p class="text-muted small flex-grow-1 mb-3">
+                        Answer a few simple questions to discover government health schemes or scholarships you qualify for, plus a pre-filled document checklist.
+                    </p>
+                    <div class="d-flex flex-column gap-2 pt-3 border-top mt-auto">
+                        <a href="schemes/finder" class="primary-button btn-sm justify-content-between py-2">
+                            <span><i class="bi bi-list-check me-2"></i> Check Eligibility</span>
+                            <i class="bi bi-arrow-right small"></i>
                         </a>
                     </div>
                 </div>

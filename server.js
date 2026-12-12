@@ -85,6 +85,8 @@ app.use('/api/donors', require('./routes/donorRoutes'));
 app.use('/api/medicines', require('./routes/medicineRoutes'));
 app.use('/api/wellness', require('./routes/wellnessRoutes'));
 app.use('/api/records', require('./routes/medicalRecordRoutes'));
+app.use('/api/emergency', require('./routes/emergencyRoutes'));
+app.use('/api/schemes', require('./routes/schemeRoutes'));
 
 // Root & Health Check Endpoint
 app.get('/api/health', (req, res) => {

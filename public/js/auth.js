@@ -97,7 +97,7 @@ const USER_KEY = 'medical_care_user_profile';
  */
 const getPrefix = () => {
     const p = window.location.pathname.replace(/\\/g, '/');
-    if (p.includes('/appointment/') || p.includes('/donor/') || p.includes('/medicine/') || p.includes('/wellness/') || p.includes('/medical/') || p.includes('/admin/') || p.includes('/doctor/')) {
+    if (p.includes('/appointment/') || p.includes('/donor/') || p.includes('/medicine/') || p.includes('/wellness/') || p.includes('/medical/') || p.includes('/admin/') || p.includes('/doctor/') || p.includes('/emergency/') || p.includes('/schemes/')) {
         return '../';
     }
     return '';

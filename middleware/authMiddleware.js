@@ -112,4 +112,70 @@ const protect = async (req, res, next) => {
     }
 };
 
-module.exports = { protect };
+/**
+ * Optional auth middleware: populates req.user when a valid JWT or session exists,
+ * otherwise leaves req.user as null without returning 401.
+ */
+const optionalProtect = async (req, res, next) => {
+    const hasBearer = req.headers.authorization && req.headers.authorization.startsWith('Bearer');
+    const hasSession = req.session && req.session.user;
+
+    if (!hasBearer && !hasSession) {
+        req.user = null;
+        return next();
+    }
+
+    try {
+        const isDbConnected = mongoose.connection && mongoose.connection.readyState === 1;
+
+        if (hasBearer) {
+            const token = req.headers.authorization.split(' ')[1];
+            const decoded = jwt.verify(
+                token,
+                (process.env.JWT_SECRET || 'medical_care_jwt_super_secret_key_2026_secure').trim()
+            );
+
+            let userId = decoded.id;
+            if (userId && typeof userId === 'object') {
+                if (userId.data && Array.isArray(userId.data)) {
+                    userId = Buffer.from(userId.data).toString('hex');
+                } else if (userId._id || userId.id) {
+                    userId = (userId._id || userId.id).toString();
+                }
+            } else if (userId) {
+                userId = String(userId);
+            }
+
+            if (isDbConnected) {
+                let user = null;
+                if (userId && mongoose.Types.ObjectId.isValid(userId)) {
+                    user = await User.findById(userId).select('-password');
+                }
+                if (!user && decoded.email) {
+                    user = await User.findOne({ email: decoded.email.toLowerCase().trim() }).select('-password');
+                }
+                req.user = user || null;
+            } else {
+                const { memoryUsers } = require('../controllers/authController');
+                req.user = memoryUsers.get(userId) || (decoded.email ? memoryUsers.get(decoded.email.toLowerCase().trim()) : null) || {
+                    id: userId,
+                    name: decoded.name || 'Authenticated User',
+                    email: decoded.email || '',
+                    role: decoded.role || 'Patient',
+                    doctorAccess: Boolean(decoded.doctorAccess || decoded.role === 'Doctor')
+                };
+            }
+            return next();
+        }
+
+        if (hasSession) {
+            req.user = req.session.user;
+        }
+    } catch (error) {
+        req.user = null;
+    }
+
+    return next();
+};
+
+module.exports = { protect, optionalProtect };

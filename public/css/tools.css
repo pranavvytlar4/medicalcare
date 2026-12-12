@@ -1,0 +1,248 @@
+/* ==========================================================================
+   Medical Care - Companion Health Tools Stylesheet
+   (Medicine Verifier, Local Emergency Resource Finder, Govt Scheme Finder)
+   ========================================================================== */
+
+/* Viewfinder & Upload Dropzone */
+.tool-scanner-box {
+    position: relative;
+    background: #0b132a;
+    border-radius: 18px;
+    overflow: hidden;
+    min-height: 220px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px dashed rgba(37, 99, 235, 0.35);
+}
+
+.tool-scanner-box video,
+.tool-scanner-box img.preview-img {
+    width: 100%;
+    max-height: 280px;
+    object-fit: cover;
+    display: block;
+}
+
+.tool-scanner-reticle {
+    position: absolute;
+    inset: 18% 16%;
+    border: 2px solid rgba(16, 185, 129, 0.85);
+    border-radius: 14px;
+    box-shadow: 0 0 0 9999px rgba(11, 19, 42, 0.35);
+    pointer-events: none;
+}
+
+.tool-scanner-laser {
+    position: absolute;
+    left: 18%;
+    right: 18%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #10b981, transparent);
+    box-shadow: 0 0 12px #10b981;
+    animation: scannerSweep 2.2s ease-in-out infinite;
+    pointer-events: none;
+}
+
+@keyframes scannerSweep {
+    0% { top: 22%; opacity: 0.7; }
+    50% { top: 76%; opacity: 1; }
+    100% { top: 22%; opacity: 0.7; }
+}
+
+.tool-upload-zone {
+    background: #f8fafc;
+    border: 2px dashed #cbd5e1;
+    border-radius: 16px;
+    padding: 20px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.tool-upload-zone:hover,
+.tool-upload-zone.is-dragover {
+    background: #eff6ff;
+    border-color: #2563eb;
+}
+
+/* Sample Preset Chips */
+.tool-chip-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 14px;
+    border-radius: 9999px;
+    border: 1px solid #e2e8f0;
+    background: #f8fafc;
+    color: #1e293b;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 700;
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.tool-chip-btn:hover {
+    background: #eff6ff;
+    border-color: #2563eb;
+    color: #1d4ed8;
+}
+
+.tool-chip-btn.active {
+    background: #2563eb;
+    border-color: #2563eb;
+    color: #ffffff;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.22);
+}
+
+/* Plain Language Guide Cards */
+.plain-guide-tile {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 14px 16px;
+    height: 100%;
+}
+
+/* Emergency Resource Map Container & Radar Fallback */
+.er-map-shell {
+    position: relative;
+    height: 410px;
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1px solid #e2e8f0;
+    background: #f1f5f9;
+}
+
+#emergencyLeafletMap {
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+.er-radar-map {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    background:
+        radial-gradient(circle at center, rgba(37, 99, 235, 0.08) 0%, rgba(15, 23, 42, 0.03) 65%),
+        linear-gradient(to right, rgba(148, 163, 184, 0.14) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.14) 1px, transparent 1px);
+    background-size: 100% 100%, 44px 44px, 44px 44px;
+    background-color: #f8fafc;
+}
+
+.er-radar-ring {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    border: 1px dashed rgba(37, 99, 235, 0.25);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.er-radar-pin {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 11px;
+    border-radius: 9999px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 800;
+    font-size: 0.74rem;
+    color: #ffffff;
+    border: 2px solid #ffffff;
+    box-shadow: 0 6px 16px rgba(11, 19, 42, 0.2);
+    cursor: pointer;
+    transition: transform 0.2s ease;
+    white-space: nowrap;
+}
+
+.er-radar-pin:hover,
+.er-radar-pin.is-selected {
+    transform: translate(-50%, -58%) scale(1.08);
+    z-index: 10;
+}
+
+.er-pin-shelter { background: #2563eb; }
+.er-pin-water   { background: #0d9488; }
+.er-pin-medical { background: #ef4444; }
+.er-pin-power   { background: #f59e0b; color: #0b132a; }
+
+.er-resource-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 18px;
+    padding: 18px;
+    transition: all 0.22s ease;
+}
+
+.er-resource-card:hover,
+.er-resource-card.is-selected {
+    border-color: #2563eb;
+    box-shadow: 0 10px 26px rgba(37, 99, 235, 0.08);
+}
+
+/* Scheme Finder Wizard Option Cards */
+.scheme-option-card {
+    background: #f8fafc;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 12px 14px;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 700;
+    font-size: 0.85rem;
+    color: #1e293b;
+}
+
+.scheme-option-card:hover {
+    background: #eff6ff;
+    border-color: #93c5fd;
+}
+
+.scheme-option-card.active {
+    background: #eff6ff;
+    border-color: #2563eb;
+    color: #1d4ed8;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.12);
+}
+
+.scheme-checklist-item {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 12px 14px;
+    transition: all 0.2s ease;
+}
+
+.scheme-checklist-item.is-checked {
+    background: #ecfdf5;
+    border-color: #a7f3d0;
+}
+
+@media print {
+    nav.navbar,
+    .curemed-footer,
+    .no-print,
+    .back-to-top-btn {
+        display: none !important;
+    }
+    body {
+        background: #ffffff !important;
+    }
+    .custom-card {
+        box-shadow: none !important;
+        border: 1px solid #cbd5e1 !important;
+    }
+}

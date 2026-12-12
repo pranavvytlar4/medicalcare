@@ -42,7 +42,10 @@
                         <ul class="dropdown-menu shadow-lg rounded-4 p-2 border-0" style="min-width: 250px;">
                             <li><a class="dropdown-item" href="../appointment/doctors.html"><i class="bi bi-calendar2-check text-primary me-2"></i>Hospital Appointment</a></li>
                             <li><a class="dropdown-item active" href="donors.html"><i class="bi bi-droplet-half text-danger me-2"></i>Blood Donor Network</a></li>
-                            <li><a class="dropdown-item" href="../medicine/medicines.html"><i class="bi bi-capsule text-success me-2"></i>Medicine Reminder</a></li>
+                            <li><a class="dropdown-item" href="../medicine/medicines.html"><i class="bi bi-capsule text-warning me-2"></i>Medicine Reminder</a></li>
+                            <li><a class="dropdown-item" href="../medicine/verify.html"><i class="bi bi-upc-scan text-success me-2"></i>Medicine Verifier</a></li>
+                            <li><a class="dropdown-item" href="../emergency/resources.html"><i class="bi bi-geo-alt-fill text-danger me-2"></i>Emergency Resource Map</a></li>
+                            <li><a class="dropdown-item" href="../schemes/finder.html"><i class="bi bi-award-fill text-primary me-2"></i>Govt Scheme Finder</a></li>
                             <li><a class="dropdown-item" href="../wellness/records.html"><i class="bi bi-heart-pulse text-warning me-2"></i>Mental Wellness</a></li>
                             <li><a class="dropdown-item" href="../medical/records.html"><i class="bi bi-file-earmark-medical text-info me-2"></i>Medical Records</a></li>
                         </ul>
@@ -129,20 +132,52 @@
                         </div>
 
                         <!-- Location / City -->
-                        <div class="mb-4">
+                        <div class="mb-3">
                             <label for="donorLocation" class="form-label">City, State / Hospital Location <span class="text-danger">*</span></label>
                             <div class="input-group">
                                 <span class="input-group-text bg-light"><i class="bi bi-geo-alt"></i></span>
-                                <input type="text" class="form-control" id="donorLocation" name="location" placeholder="e.g. Bandra West, Mumbai or Connaught Place, New Delhi" required>
+                                <input type="text" class="form-control" id="donorLocation" name="location" placeholder="e.g. Jubilee Hills, Hyderabad or Bandra West, Mumbai" required>
                                 <div class="invalid-feedback"></div>
                             </div>
-                            <div class="form-text">e-RaktKosh compatible: specify your Indian city, district, or affiliated hospital area.</div>
+                            <div class="form-text">e-RaktKosh &amp; BloodLink compatible: specify your Indian city, district, or affiliated hospital area.</div>
+                        </div>
+
+                        <!-- BloodLink Emergency Matching Preferences -->
+                        <div class="p-3 p-md-4 rounded-4 bg-light border mb-4">
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <span class="fw-bold small text-danger d-flex align-items-center gap-2">
+                                    <i class="bi bi-broadcast"></i> BloodLink Emergency Alert Preferences
+                                </span>
+                                <span class="badge bg-success-subtle text-success border border-success-subtle rounded-pill px-2 py-1">DPDP Protected</span>
+                            </div>
+                            <div class="row g-3 mb-3">
+                                <div class="col-md-6">
+                                    <label for="donorRadius" class="form-label small">Preferred Alert Radius</label>
+                                    <select class="form-select" id="donorRadius" name="preferredRadiusKm">
+                                        <option value="5">5 km (Immediate Neighborhood)</option>
+                                        <option value="10">10 km (Local Zone)</option>
+                                        <option value="15" selected>15 km (Recommended City Radius)</option>
+                                        <option value="25">25 km (Extended City)</option>
+                                        <option value="50">50 km (Metro Region)</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="donorOrganization" class="form-label small">NSS / Volunteer Organization</label>
+                                    <input type="text" class="form-control" id="donorOrganization" name="organization" placeholder="e.g. NSS Community Network, Red Cross">
+                                </div>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="donorDpdpConsent" name="dpdpConsent" checked>
+                                <label class="form-check-label small text-muted" for="donorDpdpConsent">
+                                    I consent to receive emergency blood alerts within my selected radius under DPDP privacy safeguards.
+                                </label>
+                            </div>
                         </div>
 
                         <!-- Actions -->
                         <div class="d-flex justify-content-between align-items-center pt-3 border-top">
                             <a href="../donor/donors.html" class="btn btn-outline-secondary">
-                                <i class="bi bi-arrow-left me-1"></i> Browse Donor Directory
+                                <i class="bi bi-arrow-left me-1"></i> Open BloodLink Network
                             </a>
                             <button type="submit" class="btn btn-danger px-4 py-2 fw-semibold">
                                 <i class="bi bi-heart-fill me-1"></i> Register as Blood Donor
@@ -165,7 +200,7 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script src="../js/validation.js"></script>
     <script src="../js/auth.js?v=13.0"></script>
-    <script src="../js/donors.js"></script>
+    <script src="../js/donors.js?v=2.0"></script>
     <script src="../js/custom-select.js"></script>
     <script>
         document.addEventListener('DOMContentLoaded', () => {

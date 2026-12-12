@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medicine Authenticity Verifier | Medical Care</title>
+    <!-- Favicon & Brand Icons -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <!-- Google Fonts: Lato & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,300;0,400;0,700;0,900;1,400&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Bootstrap 5 CSS & Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="../css/style.css?v=41.0">
+    <link rel="stylesheet" href="../css/tools.css?v=1.0">
+</head>
+<body class="bg-light">
+
+    <!-- Medical Care Navbar -->
+    <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container-fluid px-3 px-xl-4">
+            <a class="brand-logo flex-shrink-0" href="../">
+                <span class="brand-badge-dot"><i class="bi bi-heart-pulse-fill"></i></span>
+                <span>Medical <span class="brand-highlight">Care</span></span>
+            </a>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar">
+                <i class="bi bi-list fs-2 text-dark"></i>
+            </button>
+            <div class="collapse navbar-collapse" id="mainNavbar">
+                <ul class="navbar-nav mx-auto mb-2 mb-lg-0 align-items-lg-center">
+                    <li class="nav-item">
+                        <a class="nav-link text-nowrap" href="../">Home</a>
+                    </li>
+                    <li class="nav-item dropdown active">
+                        <a class="nav-link dropdown-toggle active text-nowrap" href="../#servicesSection" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            Services
+                        </a>
+                        <ul class="dropdown-menu shadow-lg rounded-4 p-2 border-0" style="min-width: 260px;">
+                            <li><a class="dropdown-item" href="../appointment/doctors.html"><i class="bi bi-calendar2-check text-primary me-2"></i>Hospital Appointment</a></li>
+                            <li><a class="dropdown-item" href="../donor/donors.html"><i class="bi bi-droplet-half text-danger me-2"></i>Blood Donor Network</a></li>
+                            <li><a class="dropdown-item" href="medicines.html"><i class="bi bi-capsule text-warning me-2"></i>Medicine Reminder</a></li>
+                            <li><a class="dropdown-item active" href="verify.html"><i class="bi bi-upc-scan text-success me-2"></i>Medicine Verifier</a></li>
+                            <li><a class="dropdown-item" href="../emergency/resources.html"><i class="bi bi-geo-alt-fill text-danger me-2"></i>Emergency Resource Map</a></li>
+                            <li><a class="dropdown-item" href="../schemes/finder.html"><i class="bi bi-award-fill text-primary me-2"></i>Govt Scheme Finder</a></li>
+                            <li><a class="dropdown-item" href="../wellness/records.html"><i class="bi bi-heart-pulse text-purple me-2"></i>Mental Wellness</a></li>
+                            <li><a class="dropdown-item" href="../medical/records.html"><i class="bi bi-file-earmark-medical text-info me-2"></i>Medical Records</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-nowrap" href="../#aboutUsSection">About Us</a>
+                    </li>
+                </ul>
+                <div id="navbarAuthSection" class="d-flex align-items-center gap-2 flex-shrink-0"></div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container py-4">
+        <!-- Welcome Header Card -->
+        <div class="dashboard-welcome-card mb-4">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+                <div>
+                    <nav aria-label="breadcrumb">
+                        <ol class="breadcrumb mb-2">
+                            <li class="breadcrumb-item"><a href="../dashboard.html"><i class="bi bi-grid-fill me-1"></i> Dashboard</a></li>
+                            <li class="breadcrumb-item"><a href="medicines.html">Medicines</a></li>
+                            <li class="breadcrumb-item active" aria-current="page">Medicine Verifier</li>
+                        </ol>
+                    </nav>
+                    <h2 class="page-title mb-1">
+                        <i class="bi bi-upc-scan text-success me-1"></i> Medicine Strip &amp; Box Verifier
+                    </h2>
+                    <p class="page-subtitle mb-0">
+                        Scan a tablet strip or box QR/barcode to verify authenticity, check expiry safety, and read usage instructions in plain language.
+                    </p>
+                </div>
+                <div class="d-flex flex-wrap gap-2">
+                    <a href="medicines.html" class="secondary-button btn-sm">
+                        <i class="bi bi-clock-history"></i> My Reminders
+                    </a>
+                    <a href="add.html" class="primary-button btn-sm">
+                        <i class="bi bi-plus-circle"></i> Add Reminder
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-4">
+            <!-- Left 5 Cols: Scanner, Photo Upload & Manual Entry -->
+            <div class="col-lg-5 d-flex flex-column gap-4">
+                <!-- Scanner & Strip Photo Card -->
+                <div class="custom-card p-4">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h5 class="fw-bold mb-0"><i class="bi bi-camera-fill text-primary me-2"></i>Scan Strip or Box</h5>
+                        <span class="badge bg-primary-subtle text-primary rounded-pill px-3 py-1 fw-bold" id="scannerCapabilityBadge">QR / Photo Ready</span>
+                    </div>
+
+                    <!-- Camera Preview Box -->
+                    <div class="tool-scanner-box mb-3" id="scannerViewport">
+                        <video id="cameraVideo" class="d-none" autoplay playsinline muted></video>
+                        <img id="uploadedStripPreview" class="preview-img d-none" alt="Medicine strip preview">
+                        <div class="tool-scanner-reticle d-none" id="scannerReticle"></div>
+                        <div class="tool-scanner-laser d-none" id="scannerLaser"></div>
+                        <div class="text-center text-white p-4" id="scannerPlaceholder">
+                            <i class="bi bi-qr-code-scan fs-1 text-info d-block mb-2"></i>
+                            <div class="fw-bold small">Point camera at QR/Barcode or Upload Strip Photo</div>
+                            <div class="text-white-50" style="font-size: 0.76rem;">Supports GS1 QR, EAN-13 barcodes, or batch label photos</div>
+                        </div>
+                    </div>
+
+                    <div class="d-flex flex-wrap gap-2 mb-3">
+                        <button type="button" id="btnStartCamera" class="btn btn-primary btn-sm rounded-pill flex-fill fw-bold">
+                            <i class="bi bi-camera-video-fill me-1"></i> Start Camera Scan
+                        </button>
+                        <button type="button" id="btnStopCamera" class="btn btn-outline-secondary btn-sm rounded-pill d-none fw-bold">
+                            <i class="bi bi-stop-circle me-1"></i> Stop
+                        </button>
+                    </div>
+
+                    <!-- Upload Photo Dropzone -->
+                    <label for="stripImageInput" class="tool-upload-zone d-block mb-3" id="stripUploadZone">
+                        <i class="bi bi-cloud-arrow-up-fill fs-4 text-primary d-block mb-1"></i>
+                        <div class="fw-bold small text-dark">Upload or Snap Medicine Strip / Box Photo</div>
+                        <div class="text-muted" style="font-size: 0.76rem;">Tap to select an image or capture directly on mobile</div>
+                        <input type="file" id="stripImageInput" accept="image/*" capture="environment" class="d-none">
+                    </label>
+
+                    <!-- Quick Sample Strip Presets -->
+                    <div class="mb-3">
+                        <div class="small fw-bold text-muted text-uppercase mb-2" style="font-size: 0.72rem; letter-spacing: 0.05em;">
+                            Quick Test Strips &amp; Boxes:
+                        </div>
+                        <div class="d-flex flex-wrap gap-2" id="samplePresetChips">
+                            <button type="button" class="tool-chip-btn" data-name="Dolo-650" data-batch="DL6526B" data-expiry="2027-09">
+                                <i class="bi bi-patch-check-fill text-success"></i> Dolo-650
+                            </button>
+                            <button type="button" class="tool-chip-btn" data-name="Augmentin 625 Duo" data-batch="AUG2608" data-expiry="2027-06">
+                                <i class="bi bi-qr-code text-primary"></i> Augmentin 625
+                            </button>
+                            <button type="button" class="tool-chip-btn" data-name="Pan-D Capsule" data-batch="PND2604" data-expiry="2027-11">
+                                <i class="bi bi-capsule text-warning"></i> Pan-D
+                            </button>
+                            <button type="button" class="tool-chip-btn" data-name="Crocin Advance 500" data-batch="EXP-2023" data-expiry="2023-08">
+                                <i class="bi bi-clock-history text-warning"></i> Expired Strip
+                            </button>
+                            <button type="button" class="tool-chip-btn" data-name="Dolo-650" data-batch="FAKE-999" data-expiry="2027-05">
+                                <i class="bi bi-shield-exclamation text-danger"></i> Counterfeit Test
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Manual Batch / Label Form -->
+                    <form id="medicineVerifyForm" class="pt-3 border-top">
+                        <div class="mb-2">
+                            <label for="verifyMedicineName" class="form-label small mb-1">Medicine Brand or Generic Name</label>
+                            <input type="text" id="verifyMedicineName" class="form-control" placeholder="e.g. Dolo-650, Augmentin 625, Pan-D">
+                        </div>
+                        <div class="row g-2 mb-3">
+                            <div class="col-6">
+                                <label for="verifyBatchCode" class="form-label small mb-1">Batch / Lot Number</label>
+                                <input type="text" id="verifyBatchCode" class="form-control" placeholder="e.g. DL6526B">
+                            </div>
+                            <div class="col-6">
+                                <label for="verifyExpiryDate" class="form-label small mb-1">Printed Expiry</label>
+                                <input type="text" id="verifyExpiryDate" class="form-control" placeholder="YYYY-MM or MM/YYYY">
+                            </div>
+                        </div>
+                        <input type="hidden" id="verifyBarcodeData">
+                        <input type="hidden" id="verifyScanSource" value="Manual / Strip Entry">
+
+                        <button type="submit" class="primary-button w-100 py-2">
+                            <i class="bi bi-shield-check"></i> Verify Authenticity &amp; Plain Guide
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Recent Verification History -->
+                <div class="custom-card p-4">
+                    <h6 class="fw-bold mb-3 d-flex align-items-center gap-2">
+                        <i class="bi bi-clock-history text-primary"></i> Recent Verification Scans
+                    </h6>
+                    <div id="recentScansList" class="d-flex flex-column gap-2">
+                        <div class="text-muted small">Loading recent checks...</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right 7 Cols: Verification Result & Plain-Language Usage Guide -->
+            <div class="col-lg-7">
+                <div class="custom-card p-4 p-md-5 h-100" id="verifyResultPanel">
+                    <div class="text-center py-5 my-auto" id="verifyEmptyState">
+                        <div class="stat-icon-badge bg-success-subtle text-success mb-3" style="width: 68px !important; height: 68px !important; max-width: 68px !important; max-height: 68px !important;">
+                            <i class="bi bi-shield-check fs-2"></i>
+                        </div>
+                        <h4 class="fw-bold mb-2">Ready to Check Any Medicine Strip</h4>
+                        <p class="text-muted small mx-auto mb-4" style="max-width: 440px;">
+                            Use your camera, upload a strip photo, pick a quick test sample on the left, or type the printed batch number to inspect authenticity, expiry safety, and simple everyday instructions.
+                        </p>
+                        <div class="row g-2 text-start mx-auto" style="max-width: 500px;">
+                            <div class="col-sm-4">
+                                <div class="p-3 rounded-4 bg-light border text-center h-100">
+                                    <i class="bi bi-patch-check-fill text-success fs-4 d-block mb-1"></i>
+                                    <div class="fw-bold small">Genuine Check</div>
+                                    <div class="text-muted" style="font-size: 0.72rem;">Batch &amp; CDSCO license match</div>
+                                </div>
+                            </div>
+                            <div class="col-sm-4">
+                                <div class="p-3 rounded-4 bg-light border text-center h-100">
+                                    <i class="bi bi-calendar-x-fill text-warning fs-4 d-block mb-1"></i>
+                                    <div class="fw-bold small">Expiry Guard</div>
+                                    <div class="text-muted" style="font-size: 0.72rem;">Instant expired strip alert</div>
+                                </div>
+                            </div>
+                            <div class="col-sm-4">
+                                <div class="p-3 rounded-4 bg-light border text-center h-100">
+                                    <i class="bi bi-chat-heart-fill text-primary fs-4 d-block mb-1"></i>
+                                    <div class="fw-bold small">Plain English</div>
+                                    <div class="text-muted" style="font-size: 0.72rem;">Clear dosage &amp; food tips</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="verifyResultContent" class="d-none"></div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="curemed-footer text-center py-3 mt-auto">
+        <div class="container">
+            <p class="small text-secondary mb-0">&copy; 2026 Medical Care Healthcare System · Medicine Safety Verifier. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../js/validation.js"></script>
+    <script src="../js/auth.js?v=13.0"></script>
+    <script src="../js/medicineVerifier.js?v=1.0"></script>
+</body>
+</html>

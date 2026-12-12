@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Blood Donors List | Medical Care</title>
+    <title>Blood Donor Network &amp; Emergency Dispatch | Medical Care</title>
     <!-- Favicon & Brand Icons -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
@@ -17,6 +17,7 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
     <link rel="stylesheet" href="../css/style.css?v=41.0">
+    <link rel="stylesheet" href="../css/bloodlink.css?v=1.0">
 </head>
 <body class="bg-light">
 
@@ -42,7 +43,10 @@
                         <ul class="dropdown-menu shadow-lg rounded-4 p-2 border-0" style="min-width: 250px;">
                             <li><a class="dropdown-item" href="../appointment/doctors.html"><i class="bi bi-calendar2-check text-primary me-2"></i>Hospital Appointment</a></li>
                             <li><a class="dropdown-item active" href="donors.html"><i class="bi bi-droplet-half text-danger me-2"></i>Blood Donor Network</a></li>
-                            <li><a class="dropdown-item" href="../medicine/medicines.html"><i class="bi bi-capsule text-success me-2"></i>Medicine Reminder</a></li>
+                            <li><a class="dropdown-item" href="../medicine/medicines.html"><i class="bi bi-capsule text-warning me-2"></i>Medicine Reminder</a></li>
+                            <li><a class="dropdown-item" href="../medicine/verify.html"><i class="bi bi-upc-scan text-success me-2"></i>Medicine Verifier</a></li>
+                            <li><a class="dropdown-item" href="../emergency/resources.html"><i class="bi bi-geo-alt-fill text-danger me-2"></i>Emergency Resource Map</a></li>
+                            <li><a class="dropdown-item" href="../schemes/finder.html"><i class="bi bi-award-fill text-primary me-2"></i>Govt Scheme Finder</a></li>
                             <li><a class="dropdown-item" href="../wellness/records.html"><i class="bi bi-heart-pulse text-warning me-2"></i>Mental Wellness</a></li>
                             <li><a class="dropdown-item" href="../medical/records.html"><i class="bi bi-file-earmark-medical text-info me-2"></i>Medical Records</a></li>
                         </ul>
@@ -56,81 +60,565 @@
         </div>
     </nav>
 
-    <!-- Main Content -->
-    <main class="container py-4">
-        <!-- Breadcrumb & Header -->
-        <div class="d-flex flex-wrap justify-content-between align-items-center page-header">
-            <div>
-                <nav aria-label="breadcrumb">
-                    <ol class="breadcrumb mb-1">
-                        <li class="breadcrumb-item"><a href="../dashboard.html">Dashboard</a></li>
-                        <li class="breadcrumb-item">Blood Donor</li>
-                        <li class="breadcrumb-item active" aria-current="page">Donor List</li>
-                    </ol>
-                </nav>
-                <h2 class="page-title"><i class="bi bi-people-fill text-danger"></i> Blood Donors Directory</h2>
-                <p class="page-subtitle mb-0">Search registered voluntary blood donors by blood group, name, or city location.</p>
-            </div>
-            <div class="mt-3 mt-md-0">
-                <a href="../donor/register.html" class="btn btn-danger">
-                    <i class="bi bi-heart-pulse-fill me-1"></i> Register as Donor
-                </a>
-            </div>
-        </div>
+    <!-- Main BloodLink + Medical Care Workspace -->
+    <main class="container py-4 bl-workspace" id="bloodlinkWorkspace">
 
-        <!-- Filter Bar -->
-        <div class="filter-bar shadow-sm">
-            <div class="row g-2 align-items-center">
-                <div class="col-md-7">
-                    <div class="input-group">
-                        <span class="input-group-text bg-white"><i class="bi bi-search text-muted"></i></span>
-                        <input type="text" id="donorSearch" class="form-control" placeholder="Search by donor name, city, location...">
+        <!-- Breadcrumb, Title & Multi-Role Controls Card -->
+        <div class="dashboard-welcome-card mb-4">
+            <div class="d-flex flex-wrap justify-content-between align-items-start gap-3">
+                <div>
+                    <nav aria-label="breadcrumb">
+                        <ol class="breadcrumb mb-2">
+                            <li class="breadcrumb-item"><a href="../dashboard.html"><i class="bi bi-grid-fill me-1"></i> Dashboard</a></li>
+                            <li class="breadcrumb-item">Blood Donor</li>
+                            <li class="breadcrumb-item active" aria-current="page">BloodLink Network</li>
+                        </ol>
+                    </nav>
+                    <div class="d-flex flex-wrap align-items-center gap-2 mb-1">
+                        <h2 class="page-title mb-0">
+                            <i class="bi bi-droplet-half text-danger me-1"></i> Blood Donor Network &amp; Emergency Dispatch
+                        </h2>
+                        <span class="badge bg-danger-subtle text-danger border border-danger-subtle rounded-pill px-3 py-1 fw-bold">
+                            <span class="bl-live-dot me-1"></span> Live Network
+                        </span>
                     </div>
+                    <p class="page-subtitle mb-0">Every Second Matters. Every Donor Counts — Real-time emergency matching, DPDP ward privacy &amp; live journey tracking.</p>
                 </div>
-                <div class="col-md-3">
-                    <select id="bloodGroupFilter" class="form-select">
-                        <option value="">All Blood Groups</option>
-                        <option value="A+">A+</option>
-                        <option value="A-">A-</option>
-                        <option value="B+">B+</option>
-                        <option value="B-">B-</option>
-                        <option value="AB+">AB+</option>
-                        <option value="AB-">AB-</option>
-                        <option value="O+">O+</option>
-                        <option value="O-">O-</option>
-                    </select>
+
+                <!-- Action Buttons -->
+                <div class="d-flex flex-wrap align-items-center gap-2">
+                    <button type="button" id="btnTestFcmAlert" class="btn btn-warning text-dark btn-sm rounded-pill px-3 fw-bold shadow-sm">
+                        <i class="bi bi-bell-fill me-1"></i> Test FCM Alert
+                    </button>
+                    <button type="button" id="btnToggleViewport" class="btn btn-outline-secondary btn-sm rounded-pill px-3 fw-semibold d-none d-lg-inline-flex">
+                        <i class="bi bi-phone me-1"></i> <span>Mobile Frame</span>
+                    </button>
+                    <a href="../donor/register.html" class="btn btn-danger btn-sm rounded-pill px-3 fw-bold shadow-sm text-white">
+                        <i class="bi bi-heart-pulse-fill me-1"></i> Register as Donor
+                    </a>
                 </div>
-                <div class="col-md-2">
-                    <button type="button" id="btnFilterDonors" class="btn btn-outline-danger w-100">
-                        <i class="bi bi-funnel me-1"></i> Search
+            </div>
+
+            <!-- Interactive Persona Role Switcher -->
+            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mt-3 pt-3 border-top">
+                <span class="small fw-bold text-muted text-uppercase" style="letter-spacing: 0.05em;">
+                    <i class="bi bi-sliders2 me-1 text-primary"></i> Active Perspective:
+                </span>
+                <div class="bl-role-bar" id="blRoleSwitcher">
+                    <button type="button" class="bl-role-pill active" data-role="donor">
+                        <i class="bi bi-heart-fill"></i> Donor App
+                    </button>
+                    <button type="button" class="bl-role-pill" data-role="requester">
+                        <i class="bi bi-exclamation-triangle-fill"></i> Requester
+                    </button>
+                    <button type="button" class="bl-role-pill" data-role="hospital">
+                        <i class="bi bi-hospital-fill"></i> Hospital / NSS
+                    </button>
+                    <button type="button" class="bl-role-pill" data-role="admin">
+                        <i class="bi bi-shield-check"></i> Admin Console
                     </button>
                 </div>
             </div>
         </div>
 
-        <!-- Donors Table Card -->
-        <div class="card custom-card border-0 shadow-sm p-0 overflow-hidden">
-            <div class="table-responsive">
-                <table class="table custom-table mb-0 align-middle">
-                    <thead>
-                        <tr>
-                            <th>#</th>
-                            <th>Donor Name & Age</th>
-                            <th>Blood Group</th>
-                            <th>Phone Contact</th>
-                            <th>Location / City</th>
-                            <th class="text-end">Actions</th>
-                        </tr>
-                    </thead>
-                    <tbody id="donorsTableBody">
-                        <!-- Populated dynamically via JS -->
-                    </tbody>
-                </table>
+        <!-- KPI Stat Cards (Matching Medical Care Dashboard Style) -->
+        <div class="row g-3 mb-4">
+            <div class="col-6 col-lg-3">
+                <div class="stat-card p-3 h-100">
+                    <div class="stat-icon-badge bg-danger-subtle text-danger">
+                        <i class="bi bi-broadcast"></i>
+                    </div>
+                    <div class="display-6 fw-bold text-dark lh-1 mb-1" id="kpiActiveEmergencies">0</div>
+                    <div class="small fw-bold text-muted text-uppercase">Active Emergencies</div>
+                    <span class="small text-danger fw-semibold mt-1">Live in Hyderabad</span>
+                </div>
+            </div>
+            <div class="col-6 col-lg-3">
+                <div class="stat-card p-3 h-100">
+                    <div class="stat-icon-badge bg-success-subtle text-success">
+                        <i class="bi bi-person-check-fill"></i>
+                    </div>
+                    <div class="display-6 fw-bold text-dark lh-1 mb-1" id="kpiDonorGroup">O+</div>
+                    <div class="small fw-bold text-muted text-uppercase">My Donor Status</div>
+                    <span class="badge bg-success-subtle text-success border border-success-subtle rounded-pill px-2 py-0 mt-1" id="kpiDonorVerifyBadge">Verified</span>
+                </div>
+            </div>
+            <div class="col-6 col-lg-3">
+                <div class="stat-card p-3 h-100">
+                    <div class="stat-icon-badge bg-primary-subtle text-primary">
+                        <i class="bi bi-geo-alt-fill"></i>
+                    </div>
+                    <div class="display-6 fw-bold text-dark lh-1 mb-1" id="kpiLiveJourneys">0</div>
+                    <div class="small fw-bold text-muted text-uppercase">Live Journeys</div>
+                    <span class="small text-primary fw-semibold mt-1">Blinkit-Track Active</span>
+                </div>
+            </div>
+            <div class="col-6 col-lg-3">
+                <div class="stat-card p-3 h-100">
+                    <div class="stat-icon-badge bg-warning-subtle text-warning-emphasis">
+                        <i class="bi bi-shield-exclamation"></i>
+                    </div>
+                    <div class="display-6 fw-bold text-dark lh-1 mb-1" id="kpiPendingReviews">0</div>
+                    <div class="small fw-bold text-muted text-uppercase">Pending Reviews</div>
+                    <span class="small text-warning-emphasis fw-semibold mt-1">Verification Queue</span>
+                </div>
             </div>
         </div>
+
+        <!-- BloodLink Navigation Tab Pills -->
+        <div class="bl-tabs-bar" id="blTabsBar">
+            <button type="button" class="bl-tab-pill bl-tab-danger active" data-tab="feed">
+                <i class="bi bi-broadcast"></i>
+                <span>Emergencies</span>
+                <span class="bl-tab-count" id="tabCountEmergencies">0</span>
+            </button>
+            <button type="button" class="bl-tab-pill bl-tab-danger" data-tab="create">
+                <i class="bi bi-plus-circle-fill"></i>
+                <span>Request Blood</span>
+            </button>
+            <button type="button" class="bl-tab-pill" data-tab="tracking">
+                <i class="bi bi-compass-fill"></i>
+                <span>Live Track</span>
+                <span class="bl-tab-count" id="tabCountTracking">0</span>
+            </button>
+            <button type="button" class="bl-tab-pill" data-tab="directory">
+                <i class="bi bi-people-fill"></i>
+                <span>Donor Directory</span>
+            </button>
+            <button type="button" class="bl-tab-pill" data-tab="profile">
+                <i class="bi bi-person-badge-fill"></i>
+                <span>Donor Profile</span>
+            </button>
+            <button type="button" class="bl-tab-pill" data-tab="admin">
+                <i class="bi bi-shield-lock-fill"></i>
+                <span>Admin / Hosp</span>
+                <span class="bl-tab-count" id="tabCountPending">0</span>
+            </button>
+        </div>
+
+        <!-- ================================================================
+             TAB 1: EMERGENCY FEED & SMART DONOR MATCHING
+             ================================================================ -->
+        <section id="blTab-feed" class="bl-tab-pane">
+            <div class="row g-4">
+                <!-- Left 8 Columns: Active Requests -->
+                <div class="col-lg-8">
+                    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                        <div>
+                            <h4 class="fw-bold mb-0 d-flex align-items-center gap-2">
+                                <span class="bl-live-dot"></span>
+                                Emergency Blood Requests Network
+                            </h4>
+                            <p class="text-muted small mb-0">Real-time verified hospital alerts matched to blood group &amp; geohash radius.</p>
+                        </div>
+                        <button type="button" class="btn btn-danger btn-sm rounded-pill px-3 fw-bold shadow-sm" onclick="window.BloodLink.switchTab('create')">
+                            <i class="bi bi-plus-circle me-1"></i> Create Emergency Request
+                        </button>
+                    </div>
+
+                    <div id="blEmergencyFeedList" class="d-flex flex-column gap-3">
+                        <div class="custom-card p-5 text-center">
+                            <div class="spinner-border text-danger mb-2" role="status"></div>
+                            <p class="text-muted small mb-0">Connecting to Medical Care BloodLink Network...</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right 4 Columns: Donor Readiness & Verified Hospitals -->
+                <div class="col-lg-4 d-flex flex-column gap-4">
+                    <!-- My Donor Readiness Card -->
+                    <div class="custom-card p-4">
+                        <div class="d-flex align-items-center justify-content-between pb-3 border-bottom">
+                            <div>
+                                <h5 class="fw-bold mb-0">My Donor Readiness</h5>
+                                <p class="text-muted small mb-0">Instant blood-group &amp; radius controls</p>
+                            </div>
+                            <button type="button" id="btnToggleAvailability" class="btn btn-sm rounded-pill px-3 fw-bold bg-success-subtle text-success border border-success-subtle">
+                                <span class="bl-live-dot green me-1"></span> Available
+                            </button>
+                        </div>
+
+                        <!-- Blood Group Pill Selector -->
+                        <div class="mt-3">
+                            <label class="form-label small text-muted mb-2">Select Your Blood Group</label>
+                            <div class="bl-blood-grid" id="readinessBloodGroupGrid"></div>
+                        </div>
+
+                        <!-- Alert Radius Slider -->
+                        <div class="mt-4">
+                            <div class="d-flex justify-content-between align-items-center small mb-1">
+                                <span class="fw-bold text-muted">Preferred Alert Radius</span>
+                                <span class="fw-bold text-danger" id="readinessRadiusLabel">15 km</span>
+                            </div>
+                            <input type="range" class="form-range bl-range" min="5" max="50" step="5" value="15" id="readinessRadiusRange">
+                            <div class="d-flex justify-content-between text-muted" style="font-size: 0.72rem;">
+                                <span>5 km (Local)</span>
+                                <span>25 km (City)</span>
+                                <span>50 km (Metro)</span>
+                            </div>
+                        </div>
+
+                        <!-- 90-Day Whole Blood Cooldown Check -->
+                        <div class="mt-4 p-3 rounded-4 bg-light border">
+                            <div class="d-flex justify-content-between align-items-center small">
+                                <span class="fw-bold text-dark">Last Donation Cooldown (90d Rule)</span>
+                                <span class="fw-bold text-success" id="cooldownDaysBadge">112 days ago</span>
+                            </div>
+                            <div class="progress mt-2" style="height: 8px; border-radius: 9999px;">
+                                <div id="cooldownProgressBar" class="progress-bar bg-success" role="progressbar" style="width: 100%;"></div>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-center mt-2">
+                                <span class="small text-muted" id="cooldownStatusText" style="font-size: 0.76rem;">Eligible for whole blood donation</span>
+                                <button type="button" id="btnSimulateCooldown" class="btn btn-link btn-sm text-danger p-0 fw-bold text-decoration-none" style="font-size: 0.76rem;">
+                                    Simulate Toggle
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Verified Blood Centres Directory -->
+                    <div class="custom-card p-4">
+                        <h5 class="fw-bold mb-1 d-flex align-items-center gap-2">
+                            <i class="bi bi-hospital-fill text-success"></i>
+                            Verified Blood Centres
+                        </h5>
+                        <p class="text-muted small mb-3">Authorized Hyderabad partner hospitals for crossmatching &amp; check-in.</p>
+                        <div id="blVerifiedHospitalsList" class="d-flex flex-column gap-2"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================
+             TAB 2: CREATE EMERGENCY BLOOD REQUEST
+             ================================================================ -->
+        <section id="blTab-create" class="bl-tab-pane d-none">
+            <div class="row justify-content-center">
+                <div class="col-lg-9">
+                    <div class="custom-card p-4 p-md-5 shadow-sm">
+                        <div class="d-flex justify-content-between align-items-start gap-3 pb-4 border-bottom">
+                            <div>
+                                <span class="curemed-label bg-danger-subtle text-danger border-danger-subtle mb-2">
+                                    <i class="bi bi-broadcast"></i> Emergency Dispatch Workflow
+                                </span>
+                                <h3 class="fw-bold mb-1">Request Urgent Blood Units</h3>
+                                <p class="text-muted small mb-0">Simultaneously alert verified, eligible donors within your hospital’s geographical radius.</p>
+                            </div>
+                            <div class="stat-icon-badge bg-danger-subtle text-danger m-0">
+                                <i class="bi bi-exclamation-triangle-fill"></i>
+                            </div>
+                        </div>
+
+                        <form id="blCreateRequestForm" class="mt-4">
+                            <!-- Step 1: Blood Group & Units -->
+                            <div class="mb-4">
+                                <label class="form-label text-uppercase small fw-bold text-dark">1. Required Blood Group &amp; Units</label>
+                                <div class="bl-blood-grid cols-8 mb-3" id="createBloodGroupGrid"></div>
+
+                                <div class="row g-3">
+                                    <div class="col-md-6">
+                                        <label for="blReqUnits" class="form-label small">Units Required</label>
+                                        <select id="blReqUnits" class="form-select">
+                                            <option value="1">1 Unit (350ml)</option>
+                                            <option value="2" selected>2 Units</option>
+                                            <option value="3">3 Units</option>
+                                            <option value="4">4 Units</option>
+                                            <option value="5">5 Units</option>
+                                            <option value="6">6 Units</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="blReqUrgency" class="form-label small">Clinical Urgency Window</label>
+                                        <select id="blReqUrgency" class="form-select">
+                                            <option value="Critical Emergency (Within 2 Hrs)">Critical Emergency (Within 2 Hrs)</option>
+                                            <option value="High Priority (Within 4 Hrs)">High Priority (Within 4 Hrs)</option>
+                                            <option value="Scheduled Surgery Standby (Today)">Scheduled Surgery Standby (Today)</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Step 2: Hospital Location -->
+                            <div class="mb-4">
+                                <label for="blReqHospital" class="form-label text-uppercase small fw-bold text-dark">2. Hospital &amp; Licensed Blood Centre</label>
+                                <select id="blReqHospital" class="form-select"></select>
+                            </div>
+
+                            <!-- Step 3: Restricted Patient Details (DPDP Protected) -->
+                            <div class="p-4 rounded-4 bg-light border mb-4">
+                                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                                    <span class="fw-bold small text-success d-flex align-items-center gap-2">
+                                        <i class="bi bi-lock-fill"></i> 3. Restricted Patient Details (Confidential Sub-Record)
+                                    </span>
+                                    <span class="badge bg-white text-secondary border rounded-pill px-2 py-1">Hidden from public feed</span>
+                                </div>
+
+                                <div class="row g-3">
+                                    <div class="col-md-6">
+                                        <label for="blReqPatientName" class="form-label small">Patient Full Name <span class="text-danger">*</span></label>
+                                        <input type="text" id="blReqPatientName" class="form-control" placeholder="e.g., Lakshmi Narayana" required>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="blReqWardNumber" class="form-label small">Ward / Floor / Block <span class="text-danger">*</span></label>
+                                        <input type="text" id="blReqWardNumber" class="form-control" placeholder="e.g., Surgical ICU Block B" required>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label for="blReqRoomNumber" class="form-label small">Room / Bed Number</label>
+                                        <input type="text" id="blReqRoomNumber" class="form-control" placeholder="e.g., Bed 09">
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label for="blReqRequesterName" class="form-label small">Coordinator / Attendant Name</label>
+                                        <input type="text" id="blReqRequesterName" class="form-control" value="Attendant / Family Member">
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label for="blReqRequesterPhone" class="form-label small">Coordinator Phone <span class="text-danger">*</span></label>
+                                        <input type="tel" id="blReqRequesterPhone" class="form-control" value="+91 98490 11223" required>
+                                    </div>
+                                    <div class="col-12">
+                                        <label for="blReqMedicalReason" class="form-label small">Medical Reason / Blood Bank Requisition Note</label>
+                                        <input type="text" id="blReqMedicalReason" class="form-control" placeholder="e.g., Dengue platelet support / Emergency trauma surgery">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Fast-Track Toggle -->
+                            <div class="d-flex justify-content-between align-items-center p-3 rounded-4 border bg-white mb-4">
+                                <div class="pe-3">
+                                    <div class="fw-bold small text-dark">Fast-Track Hospital / NSS Volunteer Verification</div>
+                                    <div class="text-muted" style="font-size: 0.78rem;">When enabled, immediately dispatches simultaneous FCM push alerts to matching donors.</div>
+                                </div>
+                                <div class="form-check form-switch m-0">
+                                    <input class="form-check-input" type="checkbox" role="switch" id="blReqAutoVerify" checked style="width: 2.8em; height: 1.4em; cursor: pointer;">
+                                </div>
+                            </div>
+
+                            <button type="submit" class="btn btn-danger w-100 py-3 rounded-pill fw-bold shadow">
+                                <i class="bi bi-broadcast me-2"></i> Broadcast Emergency Blood Request
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================
+             TAB 3: BLINKIT-STYLE LIVE DONOR JOURNEY TRACKING
+             ================================================================ -->
+        <section id="blTab-tracking" class="bl-tab-pane d-none">
+            <div class="mb-3">
+                <h4 class="fw-bold mb-0 d-flex align-items-center gap-2">
+                    <i class="bi bi-compass-fill text-success"></i>
+                    Live Donor Coordination &amp; Blinkit-Style Journey Tracker
+                </h4>
+                <p class="text-muted small mb-0">Consent-based live GPS sessions automatically expire upon hospital donation confirmation.</p>
+            </div>
+            <div id="blTrackingList" class="d-flex flex-column gap-4"></div>
+        </section>
+
+        <!-- ================================================================
+             TAB 4: REGISTERED CLINIC DONORS DIRECTORY (ORIGINAL CRUD)
+             ================================================================ -->
+        <section id="blTab-directory" class="bl-tab-pane d-none">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                <div>
+                    <h4 class="fw-bold mb-0"><i class="bi bi-people-fill text-danger me-1"></i> Registered Blood Donors Directory</h4>
+                    <p class="text-muted small mb-0">Search registered Medical Care voluntary donors by blood group, name, or city location.</p>
+                </div>
+                <a href="../donor/register.html" class="btn btn-danger btn-sm rounded-pill px-3 fw-bold">
+                    <i class="bi bi-heart-pulse-fill me-1"></i> Register New Donor
+                </a>
+            </div>
+
+            <!-- Filter Bar -->
+            <div class="filter-bar shadow-sm">
+                <div class="row g-2 align-items-center">
+                    <div class="col-md-7">
+                        <div class="input-group">
+                            <span class="input-group-text bg-white"><i class="bi bi-search text-muted"></i></span>
+                            <input type="text" id="donorSearch" class="form-control" placeholder="Search by donor name, city, location...">
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <select id="bloodGroupFilter" class="form-select">
+                            <option value="">All Blood Groups</option>
+                            <option value="A+">A+</option>
+                            <option value="A-">A-</option>
+                            <option value="B+">B+</option>
+                            <option value="B-">B-</option>
+                            <option value="AB+">AB+</option>
+                            <option value="AB-">AB-</option>
+                            <option value="O+">O+</option>
+                            <option value="O-">O-</option>
+                        </select>
+                    </div>
+                    <div class="col-md-2">
+                        <button type="button" id="btnFilterDonors" class="btn btn-outline-danger w-100">
+                            <i class="bi bi-funnel me-1"></i> Search
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Donors Table Card -->
+            <div class="custom-card border-0 shadow-sm p-0 overflow-hidden mb-4">
+                <div class="table-responsive">
+                    <table class="table custom-table mb-0 align-middle">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Donor Name &amp; Age</th>
+                                <th>Blood Group</th>
+                                <th>Phone Contact</th>
+                                <th>Location / City</th>
+                                <th class="text-end">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="donorsTableBody">
+                            <!-- Populated dynamically via JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================
+             TAB 5: DONOR PROFILE & DPDP SAFEGUARDS
+             ================================================================ -->
+        <section id="blTab-profile" class="bl-tab-pane d-none">
+            <div class="row justify-content-center">
+                <div class="col-lg-9">
+                    <div class="custom-card p-4 p-md-5">
+                        <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 pb-4 border-bottom">
+                            <div class="d-flex align-items-center gap-3">
+                                <div class="bl-blood-tile" id="blProfileAvatarGroup">O+</div>
+                                <div>
+                                    <div class="d-flex flex-wrap align-items-center gap-2">
+                                        <h4 class="fw-bold mb-0" id="blProfileDisplayName">Active Volunteer Donor</h4>
+                                        <span class="badge bg-success-subtle text-success border border-success-subtle rounded-pill px-3 py-1" id="blProfileVerifyBadge">
+                                            <i class="bi bi-shield-check me-1"></i> VERIFIED
+                                        </span>
+                                    </div>
+                                    <p class="text-muted small mb-0 mt-1" id="blProfileSubline">NSS Community Network · Hyderabad, Telangana</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row g-3 mt-3">
+                            <div class="col-md-6">
+                                <label for="blProfFullName" class="form-label small">Full Name</label>
+                                <input type="text" id="blProfFullName" class="form-control">
+                            </div>
+                            <div class="col-md-6">
+                                <label for="blProfPhone" class="form-label small">Verified Mobile (OTP Authenticated)</label>
+                                <input type="tel" id="blProfPhone" class="form-control">
+                            </div>
+                            <div class="col-md-6">
+                                <label for="blProfCity" class="form-label small">City &amp; Geo-Matching Zone</label>
+                                <input type="text" id="blProfCity" class="form-control">
+                            </div>
+                            <div class="col-md-6">
+                                <label for="blProfOrg" class="form-label small">NSS / Volunteer Organization</label>
+                                <input type="text" id="blProfOrg" class="form-control">
+                            </div>
+                        </div>
+
+                        <!-- DPDP Act Safeguards Box -->
+                        <div class="mt-4 p-4 rounded-4 bg-light border">
+                            <h6 class="fw-bold text-dark d-flex align-items-center gap-2 mb-2">
+                                <i class="bi bi-shield-fill-check text-success"></i>
+                                DPDP Act Privacy &amp; Location Safeguards
+                            </h6>
+                            <p class="text-muted small mb-3">
+                                Your exact residential address is never stored or publicly searchable. BloodLink uses coarse geohash matching and automatically terminates live GPS sharing the moment your hospital donation is confirmed.
+                            </p>
+                            <div class="d-flex justify-content-between align-items-center pt-2 border-top">
+                                <span class="small fw-bold text-dark">Explicit Emergency Push &amp; Matching Consent</span>
+                                <div class="form-check form-switch m-0">
+                                    <input class="form-check-input" type="checkbox" role="switch" id="blProfDpdpConsent" checked style="width: 2.6em; height: 1.3em; cursor: pointer;">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mt-4 text-end">
+                            <button type="button" id="btnSaveProfile" class="primary-button btn-sm">
+                                <i class="bi bi-check2-circle"></i> Sync Donor Profile
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================
+             TAB 6: ADMIN & HOSPITAL VERIFICATION CONSOLE
+             ================================================================ -->
+        <section id="blTab-admin" class="bl-tab-pane d-none">
+            <div class="mb-3">
+                <span class="curemed-label bg-success-subtle text-success border-success-subtle mb-2">
+                    <i class="bi bi-shield-check"></i> Trusted Backend &amp; Hospital Command
+                </span>
+                <h4 class="fw-bold mb-0">BloodLink Administration &amp; Verification Console</h4>
+            </div>
+
+            <div class="row g-4 mb-4">
+                <!-- 1. Pending Request Verification Queue -->
+                <div class="col-lg-6">
+                    <div class="custom-card p-4 h-100">
+                        <div class="d-flex justify-content-between align-items-center mb-1">
+                            <h5 class="fw-bold mb-0">1. Emergency Request Verification Queue</h5>
+                            <span class="badge bg-warning-subtle text-warning-emphasis rounded-pill px-3 py-1 fw-bold" id="adminQueueBadge">0 Pending</span>
+                        </div>
+                        <p class="text-muted small mb-3">Verify hospital requisition details before dispatching simultaneous FCM alerts.</p>
+                        <div id="blAdminRequestQueue" class="d-flex flex-column gap-2"></div>
+                    </div>
+                </div>
+
+                <!-- 2. Donor Blood Group Verification Registry -->
+                <div class="col-lg-6">
+                    <div class="custom-card p-4 h-100">
+                        <h5 class="fw-bold mb-1">2. Registered Donors &amp; Blood-Group Verification</h5>
+                        <p class="text-muted small mb-3">Self-declared blood groups remain labelled unverified until confirmed by a blood centre.</p>
+                        <div id="blAdminDonorRegistry" class="d-flex flex-column gap-2"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. Immutable Audit Logs -->
+            <div class="custom-card p-4">
+                <h5 class="fw-bold mb-3 d-flex align-items-center gap-2">
+                    <i class="bi bi-activity text-danger"></i>
+                    3. Immutable Security &amp; Cloud Functions Audit Logs
+                </h5>
+                <div id="blAdminAuditLogs" class="bl-audit-list"></div>
+            </div>
+        </section>
+
     </main>
 
-    <!-- Edit Donor Modal -->
+    <!-- ================================================================
+         MODAL 1: SIMULATED FCM EMERGENCY PUSH ALERT MODAL
+         ================================================================ -->
+    <div class="modal fade" id="fcmEmergencyModal" tabindex="-1" aria-labelledby="fcmEmergencyModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 shadow-lg rounded-4 overflow-hidden">
+                <div class="modal-header bl-fcm-header border-0">
+                    <div class="d-flex align-items-center gap-2">
+                        <span class="badge bg-white text-danger rounded-pill px-3 py-1 fw-bold">
+                            <i class="bi bi-broadcast me-1"></i> FCM Emergency Broadcast
+                        </span>
+                    </div>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-4" id="fcmModalBody">
+                    <!-- Populated dynamically -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================================================================
+         MODAL 2: EDIT DONOR MODAL (ORIGINAL DIRECTORY CRUD)
+         ================================================================ -->
     <div class="modal fade" id="editDonorModal" tabindex="-1" aria-labelledby="editDonorModalLabel" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content border-0 shadow-lg rounded-4">
@@ -191,7 +679,7 @@
     <!-- Footer -->
     <footer class="curemed-footer text-center py-3 mt-auto">
         <div class="container">
-            <p class="small text-secondary mb-0">&copy; 2026 Medical Care Healthcare System. All rights reserved.</p>
+            <p class="small text-secondary mb-0">&copy; 2026 Medical Care Healthcare System · BloodLink Emergency Network. All rights reserved.</p>
         </div>
     </footer>
 
@@ -199,28 +687,27 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script src="../js/validation.js"></script>
     <script src="../js/auth.js?v=13.0"></script>
-    <script src="../js/donors.js"></script>
+    <script src="../js/donors.js?v=2.0"></script>
     <script src="../js/custom-select.js"></script>
     <script>
         document.addEventListener('DOMContentLoaded', () => {
-            window.DonorModule.renderDonorsList();
-
-            document.getElementById('btnFilterDonors').addEventListener('click', () => {
+            if (window.BloodLink) {
+                window.BloodLink.init();
+            }
+            if (window.DonorModule) {
                 window.DonorModule.renderDonorsList();
-            });
-
-            document.getElementById('donorSearch').addEventListener('keyup', (e) => {
-                if (e.key === 'Enter') window.DonorModule.renderDonorsList();
-            });
-
-            document.getElementById('bloodGroupFilter').addEventListener('change', () => {
-                window.DonorModule.renderDonorsList();
-            });
-
-            document.getElementById('editDonorForm').addEventListener('submit', window.DonorModule.handleUpdateDonor);
+                document.getElementById('btnFilterDonors')?.addEventListener('click', () => {
+                    window.DonorModule.renderDonorsList();
+                });
+                document.getElementById('donorSearch')?.addEventListener('keyup', (e) => {
+                    if (e.key === 'Enter') window.DonorModule.renderDonorsList();
+                });
+                document.getElementById('bloodGroupFilter')?.addEventListener('change', () => {
+                    window.DonorModule.renderDonorsList();
+                });
+                document.getElementById('editDonorForm')?.addEventListener('submit', window.DonorModule.handleUpdateDonor);
+            }
         });
     </script>
 </body>
 </html>
-
-

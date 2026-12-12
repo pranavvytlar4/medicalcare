@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Government Scheme &amp; Scholarship Finder | Medical Care</title>
+    <!-- Favicon & Brand Icons -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <!-- Google Fonts: Lato & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,300;0,400;0,700;0,900;1,400&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Bootstrap 5 CSS & Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="../css/style.css?v=41.0">
+    <link rel="stylesheet" href="../css/tools.css?v=1.0">
+</head>
+<body class="bg-light">
+
+    <!-- Medical Care Navbar -->
+    <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container-fluid px-3 px-xl-4">
+            <a class="brand-logo flex-shrink-0" href="../">
+                <span class="brand-badge-dot"><i class="bi bi-heart-pulse-fill"></i></span>
+                <span>Medical <span class="brand-highlight">Care</span></span>
+            </a>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar">
+                <i class="bi bi-list fs-2 text-dark"></i>
+            </button>
+            <div class="collapse navbar-collapse" id="mainNavbar">
+                <ul class="navbar-nav mx-auto mb-2 mb-lg-0 align-items-lg-center">
+                    <li class="nav-item">
+                        <a class="nav-link text-nowrap" href="../">Home</a>
+                    </li>
+                    <li class="nav-item dropdown active">
+                        <a class="nav-link dropdown-toggle active text-nowrap" href="../#servicesSection" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            Services
+                        </a>
+                        <ul class="dropdown-menu shadow-lg rounded-4 p-2 border-0" style="min-width: 260px;">
+                            <li><a class="dropdown-item" href="../appointment/doctors.html"><i class="bi bi-calendar2-check text-primary me-2"></i>Hospital Appointment</a></li>
+                            <li><a class="dropdown-item" href="../donor/donors.html"><i class="bi bi-droplet-half text-danger me-2"></i>Blood Donor Network</a></li>
+                            <li><a class="dropdown-item" href="../medicine/medicines.html"><i class="bi bi-capsule text-warning me-2"></i>Medicine Reminder</a></li>
+                            <li><a class="dropdown-item" href="../medicine/verify.html"><i class="bi bi-upc-scan text-success me-2"></i>Medicine Verifier</a></li>
+                            <li><a class="dropdown-item" href="../emergency/resources.html"><i class="bi bi-geo-alt-fill text-danger me-2"></i>Emergency Resource Map</a></li>
+                            <li><a class="dropdown-item active" href="finder.html"><i class="bi bi-award-fill text-primary me-2"></i>Govt Scheme Finder</a></li>
+                            <li><a class="dropdown-item" href="../wellness/records.html"><i class="bi bi-heart-pulse text-purple me-2"></i>Mental Wellness</a></li>
+                            <li><a class="dropdown-item" href="../medical/records.html"><i class="bi bi-file-earmark-medical text-info me-2"></i>Medical Records</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-nowrap" href="../#aboutUsSection">About Us</a>
+                    </li>
+                </ul>
+                <div id="navbarAuthSection" class="d-flex align-items-center gap-2 flex-shrink-0"></div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container py-4">
+        <!-- Header Card -->
+        <div class="dashboard-welcome-card mb-4 no-print">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+                <div>
+                    <nav aria-label="breadcrumb">
+                        <ol class="breadcrumb mb-2">
+                            <li class="breadcrumb-item"><a href="../dashboard.html"><i class="bi bi-grid-fill me-1"></i> Dashboard</a></li>
+                            <li class="breadcrumb-item">Support &amp; Aid</li>
+                            <li class="breadcrumb-item active" aria-current="page">Scheme Finder</li>
+                        </ol>
+                    </nav>
+                    <h2 class="page-title mb-1">
+                        <i class="bi bi-award-fill text-primary me-1"></i> Government Scheme &amp; Scholarship Finder
+                    </h2>
+                    <p class="page-subtitle mb-0">
+                        Answer a few simple questions to discover health schemes, financial support, or scholarships you qualify for — with a pre-filled document checklist.
+                    </p>
+                </div>
+                <div class="d-flex flex-wrap gap-2">
+                    <button type="button" id="btnPrintChecklist" class="secondary-button btn-sm">
+                        <i class="bi bi-printer"></i> Print Checklist
+                    </button>
+                    <button type="button" id="btnDownloadChecklist" class="primary-button btn-sm">
+                        <i class="bi bi-download"></i> Download Checklist
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-4">
+            <!-- Left 5 Cols: Simple Guided Questions -->
+            <div class="col-lg-5 no-print">
+                <div class="custom-card p-4">
+                    <div class="d-flex justify-content-between align-items-center pb-3 border-bottom mb-3">
+                        <div>
+                            <h5 class="fw-bold mb-0">Quick Eligibility Questions</h5>
+                            <p class="text-muted small mb-0">No complex forms — takes under 30 seconds</p>
+                        </div>
+                        <span class="badge bg-primary-subtle text-primary rounded-pill px-3 py-1 fw-bold">4 Simple Steps</span>
+                    </div>
+
+                    <form id="schemeWizardForm">
+                        <!-- Q1: Role & Age -->
+                        <div class="mb-4">
+                            <label class="form-label small fw-bold text-dark">1. Who is this support for?</label>
+                            <div class="row g-2 mb-2" id="schemeRoleGrid">
+                                <div class="col-6">
+                                    <button type="button" class="scheme-option-card active" data-role="student">
+                                        <i class="bi bi-mortarboard-fill text-primary"></i> Student / Youth
+                                    </button>
+                                </div>
+                                <div class="col-6">
+                                    <button type="button" class="scheme-option-card" data-role="adult">
+                                        <i class="bi bi-person-fill text-success"></i> Working Adult
+                                    </button>
+                                </div>
+                                <div class="col-6">
+                                    <button type="button" class="scheme-option-card" data-role="senior">
+                                        <i class="bi bi-person-hearts text-warning"></i> Senior (60+)
+                                    </button>
+                                </div>
+                                <div class="col-6">
+                                    <button type="button" class="scheme-option-card" data-role="pregnant">
+                                        <i class="bi bi-heart-pulse-fill text-danger"></i> Pregnant / Mother
+                                    </button>
+                                </div>
+                                <div class="col-6">
+                                    <button type="button" class="scheme-option-card" data-role="disability">
+                                        <i class="bi bi-universal-access text-info"></i> Disability Aid
+                                    </button>
+                                </div>
+                                <div class="col-6">
+                                    <button type="button" class="scheme-option-card" data-role="farmer">
+                                        <i class="bi bi-tree-fill text-success"></i> Farmer / Rural
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="row g-2 align-items-center mt-2">
+                                <div class="col-5">
+                                    <label for="schemeAge" class="small fw-semibold text-muted">Applicant Age</label>
+                                </div>
+                                <div class="col-7">
+                                    <input type="number" id="schemeAge" class="form-control py-2" min="1" max="110" value="21">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Q2: State & Area Type -->
+                        <div class="mb-4">
+                            <label class="form-label small fw-bold text-dark">2. State &amp; Area Type</label>
+                            <div class="row g-2">
+                                <div class="col-7">
+                                    <select id="schemeState" class="form-select">
+                                        <option value="Telangana" selected>Telangana</option>
+                                        <option value="Andhra Pradesh">Andhra Pradesh</option>
+                                        <option value="Maharashtra">Maharashtra</option>
+                                        <option value="Delhi">Delhi</option>
+                                        <option value="Karnataka">Karnataka</option>
+                                        <option value="Tamil Nadu">Tamil Nadu</option>
+                                        <option value="All India">Other State (All India)</option>
+                                    </select>
+                                </div>
+                                <div class="col-5">
+                                    <select id="schemeAreaType" class="form-select">
+                                        <option value="Urban" selected>Urban</option>
+                                        <option value="Rural">Rural</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Q3: Household Income, Category & Ration Card -->
+                        <div class="mb-4">
+                            <label class="form-label small fw-bold text-dark">3. Family Income, Category &amp; Ration Card</label>
+                            <div class="mb-2">
+                                <select id="schemeIncome" class="form-select">
+                                    <option value="below_1_5">Below ₹1.5 Lakh / year</option>
+                                    <option value="1_5_to_3" selected>₹1.5 Lakh – ₹3.0 Lakh / year</option>
+                                    <option value="3_to_6">₹3.0 Lakh – ₹6.0 Lakh / year</option>
+                                    <option value="6_to_8">₹6.0 Lakh – ₹8.0 Lakh / year</option>
+                                    <option value="above_8">Above ₹8.0 Lakh / year</option>
+                                </select>
+                            </div>
+                            <div class="d-flex flex-wrap gap-1 mb-2" id="schemeCategoryChips">
+                                <button type="button" class="tool-chip-btn" data-cat="general">General</button>
+                                <button type="button" class="tool-chip-btn active" data-cat="obc">OBC / BC</button>
+                                <button type="button" class="tool-chip-btn" data-cat="sc">SC</button>
+                                <button type="button" class="tool-chip-btn" data-cat="st">ST</button>
+                                <button type="button" class="tool-chip-btn" data-cat="ews">EWS</button>
+                                <button type="button" class="tool-chip-btn" data-cat="minority">Minority</button>
+                            </div>
+                            <div class="mt-2">
+                                <label for="schemeBplCard" class="small text-muted fw-semibold mb-1 d-block">Do you have a Ration / BPL / White Card?</label>
+                                <select id="schemeBplCard" class="form-select">
+                                    <option value="yes" selected>Yes (BPL / White Ration Card)</option>
+                                    <option value="no">No / APL Card</option>
+                                    <option value="unsure">Not Sure</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Q4: Primary Support Needs -->
+                        <div class="mb-4">
+                            <label class="form-label small fw-bold text-dark">4. What help are you looking for? (Select one or more)</label>
+                            <div class="d-flex flex-wrap gap-2" id="schemeNeedsChips">
+                                <button type="button" class="tool-chip-btn active" data-need="hospitalization">
+                                    <i class="bi bi-hospital"></i> Hospital Care
+                                </button>
+                                <button type="button" class="tool-chip-btn active" data-need="scholarship">
+                                    <i class="bi bi-mortarboard"></i> Scholarship
+                                </button>
+                                <button type="button" class="tool-chip-btn" data-need="medicines">
+                                    <i class="bi bi-capsule"></i> Free / Cheap Medicines
+                                </button>
+                                <button type="button" class="tool-chip-btn" data-need="maternity">
+                                    <i class="bi bi-heart-pulse"></i> Maternity Aid
+                                </button>
+                                <button type="button" class="tool-chip-btn" data-need="senior_care">
+                                    <i class="bi bi-person-hearts"></i> Senior Care
+                                </button>
+                                <button type="button" class="tool-chip-btn" data-need="disability_aid">
+                                    <i class="bi bi-universal-access"></i> Disability Aid
+                                </button>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="primary-button w-100 py-2">
+                            <i class="bi bi-search-heart"></i> Find Qualifying Schemes &amp; Checklist
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Right 7 Cols: Eligible Schemes & Pre-Filled Document Checklist -->
+            <div class="col-lg-7 d-flex flex-column gap-4">
+                <!-- Matched Schemes List -->
+                <div class="custom-card p-4">
+                    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                        <div>
+                            <h5 class="fw-bold mb-0"><i class="bi bi-check2-all text-success me-2"></i>Schemes &amp; Scholarships You Qualify For</h5>
+                            <p class="text-muted small mb-0" id="schemeMatchSubtitle">Tailored to your household answers</p>
+                        </div>
+                        <span class="badge bg-success-subtle text-success border border-success-subtle rounded-pill px-3 py-1 fw-bold" id="schemeMatchCountBadge">0 Qualified</span>
+                    </div>
+
+                    <div id="schemeResultsList" class="d-flex flex-column gap-3">
+                        <div class="text-center py-4 text-muted small">Calculating matching schemes...</div>
+                    </div>
+                </div>
+
+                <!-- Pre-Filled Document Checklist -->
+                <div class="custom-card p-4">
+                    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+                        <div>
+                            <h5 class="fw-bold mb-0"><i class="bi bi-list-check text-primary me-2"></i>Your Pre-Filled Document Checklist</h5>
+                            <p class="text-muted small mb-0" id="checklistContextSummary">Customized for your qualifying schemes &amp; state portals</p>
+                        </div>
+                        <span class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill px-3 py-1 fw-bold" id="checklistProgressBadge">0 / 0 Ready</span>
+                    </div>
+
+                    <div class="progress mb-3" style="height: 8px; border-radius: 9999px;">
+                        <div id="checklistProgressBar" class="progress-bar bg-success" role="progressbar" style="width: 0%;"></div>
+                    </div>
+
+                    <div id="schemeDocumentChecklist" class="d-flex flex-column gap-2">
+                        <div class="text-center py-3 text-muted small">Checklist generates automatically from your matched schemes.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="curemed-footer text-center py-3 mt-auto">
+        <div class="container">
+            <p class="small text-secondary mb-0">&copy; 2026 Medical Care Healthcare System · Public Health &amp; Scholarship Finder. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../js/validation.js"></script>
+    <script src="../js/auth.js?v=13.0"></script>
+    <script src="../js/custom-select.js"></script>
+    <script src="../js/schemeFinder.js?v=1.0"></script>
+</body>
+</html>

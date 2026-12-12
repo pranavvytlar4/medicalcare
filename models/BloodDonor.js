@@ -27,6 +27,41 @@ const bloodDonorSchema = new mongoose.Schema(
             type: String,
             required: [true, 'Please provide city/location'],
             trim: true
+        },
+        email: {
+            type: String,
+            trim: true,
+            default: ''
+        },
+        availability: {
+            type: String,
+            enum: ['Available', 'Unavailable'],
+            default: 'Available'
+        },
+        preferredRadiusKm: {
+            type: Number,
+            default: 15,
+            min: 5,
+            max: 100
+        },
+        verificationStatus: {
+            type: String,
+            enum: ['verified', 'unverified'],
+            default: 'unverified'
+        },
+        lastDonationDaysAgo: {
+            type: Number,
+            default: 120,
+            min: 0
+        },
+        organization: {
+            type: String,
+            trim: true,
+            default: 'Public Donor Network'
+        },
+        dpdpConsent: {
+            type: Boolean,
+            default: true
         }
     },
     {

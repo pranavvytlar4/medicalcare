@@ -20,7 +20,7 @@
             try { return getPrefix(); } catch (e) {}
         }
         const p = window.location.pathname.replace(/\\/g, '/');
-        if (p.includes('/appointment/') || p.includes('/donor/') || p.includes('/medicine/') || p.includes('/wellness/') || p.includes('/medical/') || p.includes('/admin/') || p.includes('/doctor/')) {
+        if (p.includes('/appointment/') || p.includes('/donor/') || p.includes('/medicine/') || p.includes('/wellness/') || p.includes('/medical/') || p.includes('/admin/') || p.includes('/doctor/') || p.includes('/emergency/') || p.includes('/schemes/')) {
             return '../';
         }
         return '';
@@ -158,6 +158,8 @@
                         setButtonsLoading(false);
                         if (err && err.type === 'popup_failed_to_open') {
                             showAuthAlert('Popup blocked by browser. Please allow popups for this site.');
+                        } else if (err && err.type === 'popup_closed' && (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')) {
+                            showAuthAlert('If Google showed origin_mismatch, add both http://localhost and http://localhost:5000 in Google Cloud Console, click Save, and wait 2–5 mins — or click "Use Local Gmail Sign-In".', 'warning');
                         }
                     }
                 });
@@ -257,7 +259,7 @@
                                         Save & Launch Real Google Popup
                                     </button>
                                     <div class="text-muted" style="font-size: 0.72rem;">
-                                        Get your free Client ID at <a href="https://console.cloud.google.com/apis/credentials" target="_blank" rel="noopener">Google Cloud Console</a> with origin <code>https://medicalcare-ten.vercel.app</code>.
+                                        Add <code>http://localhost</code>, <code>${window.location.origin}</code>, and <code>https://medicalcare-ten.vercel.app</code> to <strong>Authorized JavaScript origins</strong> in <a href="https://console.cloud.google.com/apis/credentials" target="_blank" rel="noopener">Google Cloud Console</a> and click <strong>Save</strong> at the bottom.
                                     </div>
                                 </div>
                             </div>
@@ -801,11 +803,30 @@
         injectGoogleModal();
 
         const googleButtons = document.querySelectorAll('#googleSignUpBtn, #googleSignInBtn, .btn-google-trigger');
+        const isLocal = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
+
         googleButtons.forEach(btn => {
             btn.onclick = (e) => {
                 e.preventDefault();
                 openGoogleLoginModal();
             };
+
+            if (isLocal && btn.parentNode && !btn.parentNode.querySelector('.google-localhost-helper')) {
+                const helper = document.createElement('div');
+                helper.className = 'google-localhost-helper text-center mt-2';
+                helper.style.fontSize = '0.76rem';
+                helper.innerHTML = `
+                    <span class="text-muted">Seeing <code>origin_mismatch</code> on <code>${window.location.origin}</code>?</span>
+                    <button type="button" class="btn btn-link btn-sm p-0 ms-1 fw-bold text-primary text-decoration-none" style="font-size: 0.76rem; vertical-align: baseline;">
+                        Use Local Gmail Sign-In
+                    </button>
+                `;
+                helper.querySelector('button').addEventListener('click', (ev) => {
+                    ev.preventDefault();
+                    showModal();
+                });
+                btn.insertAdjacentElement('afterend', helper);
+            }
         });
     }
 
